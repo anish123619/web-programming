@@ -490,3 +490,23 @@ button:hover {
     justify-content: center;
     margin-top: 10px;
 }
+
+.weather form {
+    margin-bottom: 10px;
+    align-items: flex-end;
+}
+
+.weather-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 140px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.weather-coords {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}

@@ -35,8 +35,14 @@ function describe(code) {
 }
 
 function WeatherDashboard() {
-  const [input, setInput] = useState('');
-  const [search, setSearch] = useState({ city: 'Seoul' }); // what to look up
+  const [cityInput, setCityInput] = useState('');
+  const [latInput, setLatInput] = useState('37.46');
+  const [lonInput, setLonInput] = useState('127.01');
+  const [formError, setFormError] = useState('');
+
+  // What to look up: { city } or { lat, lon, label }
+  const [search, setSearch] = useState({ city: 'Seoul' });
+
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -69,10 +75,10 @@ function WeatherDashboard() {
           lon = place.longitude;
           placeName = place.country ? `${place.name}, ${place.country}` : place.name;
         } else {
-          // Coordinates came from the "Use my location" button
+          // Coordinates typed in, or from "Use my location"
           lat = search.lat;
           lon = search.lon;
-          placeName = 'Your location';
+          placeName = search.label || 'Chosen coordinates';
         }
 
         // Step 2: coordinates -> weather
@@ -81,11 +87,13 @@ function WeatherDashboard() {
           `?latitude=${lat}&longitude=${lon}` +
           '&current=temperature_2m,wind_speed_10m,weather_code';
         const res = await fetch(url, { signal: controller.signal });
-        if (!res.ok) throw new Error('Could not load the weather');
+        if (!res.ok) throw new Error('Could not load the weather (check the coordinates)');
         const data = await res.json();
 
         setWeather({
           placeName,
+          lat,
+          lon,
           temperature: data.current.temperature_2m,
           wind: data.current.wind_speed_10m,
           code: data.current.weather_code,
@@ -102,36 +110,88 @@ function WeatherDashboard() {
     return () => controller.abort(); // cancel the old request
   }, [search]);
 
-  function handleSubmit(e) {
+  function handleCity(e) {
     e.preventDefault();
-    const city = input.trim();
+    const city = cityInput.trim();
     if (!city) return;
+    setFormError('');
     setSearch({ city });
+  }
+
+  function handleCoords(e) {
+    e.preventDefault();
+    const lat = parseFloat(latInput);
+    const lon = parseFloat(lonInput);
+
+    if (Number.isNaN(lat) || Number.isNaN(lon)) {
+      setFormError('Latitude and longitude must be numbers');
+      return;
+    }
+    if (lat < -90 || lat > 90) {
+      setFormError('Latitude must be between -90 and 90');
+      return;
+    }
+    if (lon < -180 || lon > 180) {
+      setFormError('Longitude must be between -180 and 180');
+      return;
+    }
+
+    setFormError('');
+    setSearch({ lat, lon, label: `Coordinates ${lat}, ${lon}` });
   }
 
   function handleLocate() {
     if (!navigator.geolocation) {
-      setError('Your browser does not support location');
+      setFormError('Your browser does not support location');
       return;
     }
     navigator.geolocation.getCurrentPosition(
-      pos => setSearch({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
-      () => setError('Could not get your location. Did you allow access?')
+      pos => {
+        const lat = Number(pos.coords.latitude.toFixed(4));
+        const lon = Number(pos.coords.longitude.toFixed(4));
+        setLatInput(String(lat));
+        setLonInput(String(lon));
+        setFormError('');
+        setSearch({ lat, lon, label: 'Your location' });
+      },
+      () => setFormError('Could not get your location. Did you allow access?')
     );
   }
 
   return (
     <div className="weather">
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleCity}>
         <input
-          value={input}
-          onChange={e => setInput(e.target.value)}
+          value={cityInput}
+          onChange={e => setCityInput(e.target.value)}
           placeholder="City name, e.g. Busan"
+          aria-label="City name"
         />
-        <button type="submit">Search</button>
+        <button type="submit">Search city</button>
+      </form>
+
+      <form onSubmit={handleCoords}>
+        <label className="weather-label">
+          Latitude
+          <input
+            type="number" step="any" min="-90" max="90"
+            value={latInput}
+            onChange={e => setLatInput(e.target.value)}
+          />
+        </label>
+        <label className="weather-label">
+          Longitude
+          <input
+            type="number" step="any" min="-180" max="180"
+            value={lonInput}
+            onChange={e => setLonInput(e.target.value)}
+          />
+        </label>
+        <button type="submit">Get weather</button>
         <button type="button" onClick={handleLocate}>Use my location</button>
       </form>
 
+      {formError && <p className="gh-error">{formError}</p>}
       {loading && <p className="gh-status">Loading...</p>}
       {error && <p className="gh-error">{error}</p>}
 
@@ -142,6 +202,9 @@ function WeatherDashboard() {
           <p className="weather-desc">{describe(weather.code)[1]}</p>
           <p className="weather-temp">{weather.temperature} °C</p>
           <p>Wind: {weather.wind} km/h</p>
+          <p className="weather-coords">
+            Latitude {Number(weather.lat).toFixed(2)} · Longitude {Number(weather.lon).toFixed(2)}
+          </p>
         </div>
       )}
     </div>
