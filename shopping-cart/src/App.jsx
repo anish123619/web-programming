@@ -14,11 +14,12 @@ import RegistrationWizard from './forms/RegistrationWizard';
 import BioField from './forms/BioField';
 import ContactForm from './forms/ContactForm';
 import SkillPicker from './forms/SkillPicker';
+import FeedbackForm from './forms/FeedbackForm';
 
 // Every address (the part after #) that has its own page
 const VIEWS = [
   'counter', 'guide', 'github', 'effects', 'weather',
-  'profile', 'wizard', 'formguide',
+  'profile', 'wizard', 'formguide', 'feedback',
 ];
 
 function getView() {
@@ -109,6 +110,13 @@ function App() {
           <Section title="Exercise 1: Bio with a character counter"><BioField /></Section>
           <Section title="Exercise 2: Contact form"><ContactForm /></Section>
           <Section title="Exercise 3: Skill picker"><SkillPicker /></Section>
+        </Page>
+      );
+
+    case 'feedback':
+      return (
+        <Page title="Course Feedback Form">
+          <Section><FeedbackForm /></Section>
         </Page>
       );
 

@@ -635,3 +635,15 @@ button:hover {
     align-items: center;
     gap: 6px;
 }
+
+.fb-form input[type="radio"],
+.fb-form input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+.fb-form button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
