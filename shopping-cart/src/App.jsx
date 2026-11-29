@@ -11,9 +11,15 @@ import Stopwatch from './effects/Stopwatch';
 import WeatherDashboard from './weather/WeatherDashboard';
 import ProfileEditor from './forms/ProfileEditor';
 import RegistrationWizard from './forms/RegistrationWizard';
+import BioField from './forms/BioField';
+import ContactForm from './forms/ContactForm';
+import SkillPicker from './forms/SkillPicker';
 
 // Every address (the part after #) that has its own page
-const VIEWS = ['counter', 'guide', 'github', 'effects', 'weather', 'profile', 'wizard'];
+const VIEWS = [
+  'counter', 'guide', 'github', 'effects', 'weather',
+  'profile', 'wizard', 'formguide',
+];
 
 function getView() {
   const name = window.location.hash.replace('#', '');
@@ -94,6 +100,15 @@ function App() {
       return (
         <Page title="Registration">
           <Section><RegistrationWizard /></Section>
+        </Page>
+      );
+
+    case 'formguide':
+      return (
+        <Page title="React Forms Exercises">
+          <Section title="Exercise 1: Bio with a character counter"><BioField /></Section>
+          <Section title="Exercise 2: Contact form"><ContactForm /></Section>
+          <Section title="Exercise 3: Skill picker"><SkillPicker /></Section>
         </Page>
       );
 
