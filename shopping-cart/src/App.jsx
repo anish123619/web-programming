@@ -10,9 +10,10 @@ import UserProfile from './effects/UserProfile';
 import Stopwatch from './effects/Stopwatch';
 import WeatherDashboard from './weather/WeatherDashboard';
 import ProfileEditor from './forms/ProfileEditor';
+import RegistrationWizard from './forms/RegistrationWizard';
 
 // Every address (the part after #) that has its own page
-const VIEWS = ['counter', 'guide', 'github', 'effects', 'weather', 'profile'];
+const VIEWS = ['counter', 'guide', 'github', 'effects', 'weather', 'profile', 'wizard'];
 
 function getView() {
   const name = window.location.hash.replace('#', '');
@@ -86,6 +87,13 @@ function App() {
       return (
         <Page title="Student Profile Editor">
           <Section><ProfileEditor /></Section>
+        </Page>
+      );
+
+    case 'wizard':
+      return (
+        <Page title="Registration">
+          <Section><RegistrationWizard /></Section>
         </Page>
       );
 

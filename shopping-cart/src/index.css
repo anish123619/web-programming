@@ -510,3 +510,72 @@ button:hover {
     color: var(--muted);
     font-size: 0.85rem;
 }
+.pe-form input[type="checkbox"] {
+    width: auto;
+    padding: 0;
+}
+
+.pe-form h3 {
+    margin: 0;
+}
+
+.wiz-progress {
+    display: grid;
+    gap: 8px;
+}
+
+.wiz-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.wiz-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+}
+
+.wiz-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.wiz-actions button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.wiz-secondary {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+}
+
+.wiz-summary {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+}
+
+.wiz-summary h4 {
+    margin: 0 0 8px;
+}
+
+.wiz-summary dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 14px;
+    margin: 0;
+}
+
+.wiz-summary dt {
+    color: var(--muted);
+}
+
+.wiz-summary dd {
+    margin: 0;
+}
