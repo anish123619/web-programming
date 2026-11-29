@@ -350,6 +350,29 @@ footer p {
     border-bottom: 1px solid var(--line);
 }
 
+.embed-wrap {
+    margin-top: 18px;
+}
+
+.embed-title {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.embed {
+    display: block;
+    width: 100%;
+    height: 680px;
+    border: 1px solid #302b38;
+    border-radius: 12px;
+    background: #0f1115;
+}
+
+.embed-note {
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+}
 /* ================================================
    Mobile (keep this block LAST)
    ================================================ */
