@@ -13,6 +13,7 @@
 ---
 
 ## 📖 Table of Contents
+- [Peer Review in 2 Minutes](#-peer-review-in-2-minutes)
 - [Project Proposal](#-project-proposal)
 - [Screenshots](#-screenshots)
 - [Overview & The Problem It Solves](#-overview--the-problem-it-solves)
@@ -28,6 +29,23 @@
 - [Design System & Aesthetic Guidelines](#-design-system--aesthetic-guidelines)
 - [Contributing & Git Workflow](#-contributing--git-workflow)
 - [Known Limitations & Future Work](#%EF%B8%8F-known-limitations--future-work)
+
+---
+
+## 🧪 Peer Review in 2 Minutes
+
+Gaze is a chat app, so you need **two accounts** to try it properly. No real email is needed for sign-up.
+
+1. Open the [live site](https://anish123619.github.io/web-programming/team-project/team-project.html) and **Sign Up** with any email (e.g. `reviewer1@test.com`) and a 6+ character password.
+2. Open a **private/incognito window** and sign up a second account (e.g. `reviewer2@test.com`).
+3. In account 1, open **People**, search for account 2 and send a **friend request**. Accept it in account 2.
+4. Send a **message**, a **photo** and a **voice message**. The other window updates instantly.
+5. Create a **group**, then post a **poll** in it and vote from both accounts.
+6. Post a **story** and check who viewed it.
+7. Open **Settings**: try the 5 **themes** and **dark mode**, edit your **profile**, then **Log out**.
+8. Optional: start a **voice or video call** between the two windows (allow microphone/camera).
+
+> Tip: on a phone, everything above works in the same way. The layout adapts to small screens.
 
 ---
 

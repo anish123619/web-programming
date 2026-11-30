@@ -21,12 +21,12 @@ Object.assign(app, {
     this.pollDraft.forEach((v, i) => {
       const row = el('div', 'poll-opt-row');
       const inp = el('input', 'form-control');
-      inp.maxLength = 60; inp.placeholder = `Option ${i + 1}`; inp.value = v;
+      inp.maxLength = 60; inp.placeholder = `Option ${i + 1}`; inp.setAttribute('aria-label', `Poll option ${i + 1}`); inp.value = v;
       inp.oninput = () => { this.pollDraft[i] = inp.value; };
       row.appendChild(inp);
       if (this.pollDraft.length > 2) {
         const x = el('button', 'btn btn-inline btn-ghost');
-        x.type = 'button'; x.title = 'Remove option';
+        x.type = 'button'; x.title = 'Remove option'; x.setAttribute('aria-label', 'Remove option');
         x.innerHTML = '<i class="fas fa-times"></i>';
         x.onclick = () => { this.pollDraft.splice(i, 1); this.renderPollOptions(); };
         row.appendChild(x);

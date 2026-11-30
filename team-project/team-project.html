@@ -28,8 +28,8 @@
     <div class="auth-box" id="login-box">
       <img src="Gaze_ logo.webp" alt="Gaze Logo" class="auth-logo" width="150" height="150">
       <h2>Welcome to Gaze</h2>
-      <input type="email" id="login-email" placeholder="Email" autocomplete="email">
-      <input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
+      <input type="email" id="login-email" aria-label="Email" placeholder="Email" autocomplete="email">
+      <input type="password" id="login-password" aria-label="Password" placeholder="Password" autocomplete="current-password">
       <a id="forgot-link" class="forgot-link">Forgot password?</a>
       <button id="login-btn" class="btn">Login</button>
       <div class="auth-toggle" style="margin-top:1rem;">Don't have an account? <a id="show-signup">Sign Up</a></div>
@@ -38,9 +38,9 @@
     <div class="auth-box hidden" id="signup-box">
       <img src="Gaze_ logo.webp" alt="Gaze Logo" class="auth-logo" width="150" height="150">
       <h2>Create Account</h2>
-      <input type="text" id="signup-name" placeholder="Name" maxlength="40" autocomplete="name">
-      <input type="email" id="signup-email" placeholder="Email" autocomplete="email">
-      <input type="password" id="signup-password" placeholder="Password (6+ characters)" autocomplete="new-password">
+      <input type="text" id="signup-name" aria-label="Name" placeholder="Name" maxlength="40" autocomplete="name">
+      <input type="email" id="signup-email" aria-label="Email" placeholder="Email" autocomplete="email">
+      <input type="password" id="signup-password" aria-label="Password" placeholder="Password (6+ characters)" autocomplete="new-password">
       <button id="signup-btn" class="btn">Sign Up</button>
       <div class="auth-toggle" style="margin-top:1rem;">Already have an account? <a id="show-login">Login</a></div>
     </div>
@@ -65,10 +65,10 @@
     <!-- Chats -->
     <div class="panel active" id="panel-chats">
       <div class="search-bar hidden" id="chat-search-bar">
-        <input type="text" id="chat-search" class="text-input" placeholder="Search chats">
+        <input type="text" id="chat-search" aria-label="Search chats" class="text-input" placeholder="Search chats">
       </div>
       <div class="story-bar" id="story-bar"></div>
-      <input type="file" id="story-input" accept="image/*" class="hidden">
+      <input type="file" id="story-input" aria-label="Choose a story photo" accept="image/*" class="hidden">
       <div class="list-container" id="chat-list"></div>
     </div>
 
@@ -80,7 +80,7 @@
       </div>
       <div class="section">
         <h4>Find people</h4>
-        <input type="text" id="people-search" class="text-input" placeholder="Search by name" style="margin-bottom:0.5rem;">
+        <input type="text" id="people-search" aria-label="Search people by name" class="text-input" placeholder="Search by name" style="margin-bottom:0.5rem;">
         <div id="people-results"></div>
       </div>
       <div class="section">
@@ -155,7 +155,7 @@
   <div class="chat-window view" id="chat-window">
     <div class="header">
       <div class="title-group">
-        <button id="back-btn" class="back-btn"><i class="fas fa-arrow-left"></i></button>
+        <button id="back-btn" class="back-btn" aria-label="Back to chats" title="Back"><i class="fas fa-arrow-left"></i></button>
         <div id="chat-avatar" class="avatar small"></div>
         <div class="title-text">
           <h3 id="chat-title">Chat</h3>
@@ -178,8 +178,8 @@
     <div class="chat-input" id="chat-input">
       <button id="attach-btn" class="attach" title="Send a photo"><i class="fas fa-image"></i></button>
       <button id="poll-btn" class="attach hidden" title="Create a poll"><i class="fas fa-poll"></i></button>
-      <input type="file" id="image-input" accept="image/*" class="hidden">
-      <input type="text" id="message-input" placeholder="Aa" maxlength="2000" autocomplete="off">
+      <input type="file" id="image-input" aria-label="Choose a photo to send" accept="image/*" class="hidden">
+      <input type="text" id="message-input" aria-label="Type a message" placeholder="Aa" maxlength="2000" autocomplete="off">
       <button id="mic-btn" title="Record a voice message"><i class="fas fa-microphone"></i></button>
       <button id="send-btn" class="hidden" title="Send"><i class="fas fa-paper-plane"></i></button>
     </div>
@@ -216,7 +216,7 @@
     <div class="sv-bottom">
       <button id="sv-views" class="sv-views hidden"></button>
       <div class="sv-reply hidden" id="sv-reply">
-        <input id="sv-reply-input" placeholder="Reply…" maxlength="500" autocomplete="off">
+        <input id="sv-reply-input" aria-label="Reply to story" placeholder="Reply…" maxlength="500" autocomplete="off">
         <button id="sv-reply-send" title="Send reply"><i class="fas fa-paper-plane"></i></button>
       </div>
     </div>
@@ -300,9 +300,9 @@
         <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
       </div>
       <div class="modal-body settings-form">
-        <input type="password" id="pwCurrent" class="form-control" placeholder="Current password" autocomplete="current-password">
-        <input type="password" id="pwNew" class="form-control" placeholder="New password (6+ characters)" autocomplete="new-password">
-        <input type="password" id="pwConfirm" class="form-control" placeholder="Confirm new password" autocomplete="new-password">
+        <input type="password" id="pwCurrent" aria-label="Current password" class="form-control" placeholder="Current password" autocomplete="current-password">
+        <input type="password" id="pwNew" aria-label="New password" class="form-control" placeholder="New password (6+ characters)" autocomplete="new-password">
+        <input type="password" id="pwConfirm" aria-label="Confirm new password" class="form-control" placeholder="Confirm new password" autocomplete="new-password">
       </div>
       <div class="modal-footer">
         <button type="button" class="btn" id="pwSaveBtn">Update password</button>
@@ -335,7 +335,7 @@
         <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
       </div>
       <div class="modal-body">
-        <input type="text" id="groupNameInput" class="form-control" placeholder="Group name" maxlength="50">
+        <input type="text" id="groupNameInput" aria-label="Group name" class="form-control" placeholder="Group name" maxlength="50">
         <div id="groupFriendsList" style="margin-top:1rem; max-height:40vh; overflow:auto;"></div>
       </div>
       <div class="modal-footer">
@@ -358,7 +358,7 @@
           <div id="groupInfoAvatar" class="avatar big"></div>
           <label class="btn btn-inline btn-ghost hidden" id="groupPhotoLabel" style="margin:0;"><i class="fas fa-camera"></i> Change photo<input type="file" id="groupPhotoInput" accept="image/*" class="hidden"></label>
           <div class="rename-row hidden" id="groupRenameRow">
-            <input type="text" id="groupRenameInput" class="form-control" maxlength="50" placeholder="Group name">
+            <input type="text" id="groupRenameInput" aria-label="New group name" class="form-control" maxlength="50" placeholder="Group name">
             <button class="btn btn-inline" id="groupRenameBtn">Save</button>
           </div>
         </div>
@@ -382,7 +382,7 @@
         <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
       </div>
       <div class="modal-body">
-        <input type="text" id="noteInput" class="form-control" placeholder="Write a note…" maxlength="200">
+        <input type="text" id="noteInput" aria-label="Write a note" class="form-control" placeholder="Write a note…" maxlength="200">
         <button class="btn" id="postNoteBtn" style="margin-bottom:1rem;">Post note</button>
         <div id="notesList" style="max-height:40vh; overflow:auto;"></div>
       </div>
@@ -432,7 +432,7 @@
         <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
       </div>
       <div class="modal-body">
-        <input type="text" id="forwardSearch" class="form-control" placeholder="Search chats" style="margin-bottom:0.75rem;">
+        <input type="text" id="forwardSearch" aria-label="Search chats to forward to" class="form-control" placeholder="Search chats" style="margin-bottom:0.75rem;">
         <div id="forwardList" style="max-height:50vh; overflow:auto;"></div>
       </div>
     </div>
@@ -482,7 +482,7 @@
       </div>
       <div class="modal-body">
         <p class="reset-help">Enter your account email and we'll send you a link to set a new password.</p>
-        <input type="email" id="resetEmail" class="form-control" placeholder="Email" autocomplete="email">
+        <input type="email" id="resetEmail" aria-label="Email for password reset" class="form-control" placeholder="Email" autocomplete="email">
       </div>
       <div class="modal-footer">
         <button type="button" class="btn" id="resetSendBtn">Send reset link</button>
@@ -501,7 +501,7 @@
       </div>
       <div class="modal-body">
         <img id="story-preview" class="story-preview" alt="Story preview">
-        <input type="text" id="storyCaption" class="form-control" maxlength="120" placeholder="Add a caption (optional)">
+        <input type="text" id="storyCaption" aria-label="Story caption" class="form-control" maxlength="120" placeholder="Add a caption (optional)">
         <small style="color:var(--text-secondary)"><i class="fas fa-user-friends"></i> Your friends can see it for 24 hours.</small>
       </div>
       <div class="modal-footer">
@@ -520,7 +520,7 @@
         <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
       </div>
       <div class="modal-body">
-        <input type="text" id="pollQuestion" class="form-control" maxlength="120" placeholder="Ask a question" style="margin-bottom:.75rem;">
+        <input type="text" id="pollQuestion" aria-label="Poll question" class="form-control" maxlength="120" placeholder="Ask a question" style="margin-bottom:.75rem;">
         <div id="pollOptions"></div>
         <button type="button" class="btn btn-ghost btn-inline" id="pollAddOpt"><i class="fas fa-plus"></i> Add option</button>
         <label class="poll-multi"><input type="checkbox" id="pollMulti"> Allow multiple answers</label>
