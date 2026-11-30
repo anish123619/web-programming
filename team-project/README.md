@@ -78,16 +78,7 @@ Students, friends and small groups, such as class project teams, who want a simp
 | Pin, mute, archive | Organise the chat list | Bonus |
 | Forgot password | Password reset by email | Bonus |
 
-### Project timeline
-| Week | Dates | Goal |
-|---|---|---|
-| 10 | Nov 3 to Nov 9 | Choose the idea, design the Gaze logo and look, and set up the first pages |
-| 11 | Nov 10 to Nov 16 | Connect Firebase and build accounts, friends and one-on-one chat |
-| 12 | Nov 17 to Nov 23 | Group chats, photos, video calls, public notes and the base stylesheet |
-| 13 | Nov 24 to Nov 30 | Replies, voice messages, voice calls, themes, profiles, settings, stories, polls, forgot password, security rules, testing and this README |
-| 14 | Dec 1 to Dec 7 | Final presentation and live demo |
 
----
 
 ## 📸 Screenshots
 
