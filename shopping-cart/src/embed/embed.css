@@ -330,3 +330,148 @@
 }
 
 .react-lab .w11-box h4 { margin: 0 0 8px; }
+
+/* Week 12 Monday */
+.react-lab { --card: #1b1f2a; }
+
+/* Interactive Shopping Cart */
+.react-lab .shop {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 18px;
+    align-items: start;
+}
+
+.react-lab .shop > h1 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.react-lab .product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.react-lab .product-card {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.react-lab .product-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.react-lab .product-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.react-lab .product-card h3 { margin: 10px 0 4px; font-size: 1rem; }
+.react-lab .product-card p { margin: 0 0 10px; color: var(--muted); }
+
+.react-lab .cart {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.react-lab .cart h2 { margin: 0 0 10px; font-size: 1.1rem; }
+.react-lab .cart ul { margin: 0; padding: 0; list-style: none; }
+
+.react-lab .cart li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.react-lab .cart-name { font-weight: bold; }
+.react-lab .cart-price { grid-column: 1; color: var(--muted); }
+
+.react-lab .cart-qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.react-lab .cart-qty button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.react-lab .cart li > button {
+    grid-column: 2;
+    grid-row: 2;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-weight: normal;
+}
+
+/* Cart Counter */
+.react-lab .counter-cart {
+    max-width: 520px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.react-lab .counter-cart h2 { margin: 0 0 10px; font-size: 1.1rem; }
+.react-lab .counter-cart ul { margin: 0; padding: 0; list-style: none; }
+
+.react-lab .counter-cart li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.react-lab .counter-qty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.react-lab .counter-qty button {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+/* useState exercises */
+.react-lab .w12-block input:not([type="radio"]):not([type="checkbox"]) {
+    width: auto;
+    margin-right: 8px;
+}
+
+.react-lab .w12-block li button { margin-left: 10px; padding: 2px 8px; }
+
+.react-lab .w12-block h3 {
+    display: inline-block;
+    min-width: 150px;
+    margin: 8px 12px 8px 0;
+}
+
+.react-lab .w12-block h3 + button { margin-right: 6px; }
+
+@media (max-width: 800px) {
+    .react-lab .shop { grid-template-columns: 1fr; }
+}
