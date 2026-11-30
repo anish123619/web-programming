@@ -78,7 +78,16 @@ Students, friends and small groups, such as class project teams, who want a simp
 | Pin, mute, archive | Organise the chat list | Bonus |
 | Forgot password | Password reset by email | Bonus |
 
+### Project timeline
+| Week | Dates | Goal |
+|---|---|---|
+| 10 | Nov 3 to Nov 9 | Choose the idea, design the Gaze logo and look, and set up the first pages |
+| 11 | Nov 10 to Nov 16 | Connect Firebase and build accounts, friends and one-on-one chat |
+| 12 | Nov 17 to Nov 23 | Group chats, photos, video calls, public notes and the base stylesheet |
+| 13 | Nov 24 to Nov 30 | Replies, voice messages, voice calls, themes, profiles, settings, stories, polls, forgot password, security rules, testing and this README |
+| 14 | Dec 1 to Dec 7 | Final presentation and live demo |
 
+---
 
 ## 📸 Screenshots
 
@@ -149,11 +158,11 @@ Gaze was built by a 5-person team. Each member owned one part of the app:
 
 | Member | Role & Module | Responsibilities | Main parts |
 |---|---|---|---|
-| **Neupane Sushant** - 202637472 | UI Design & Styling | CSS styling and user interface design, making the website visually attractive and user-friendly. | `style1.css`, the theme and component styles in `team-project.html` |
-| **Tamang Anish** - 202637595 | Real-time Chat & Social Features | The messaging system and social interactions. | Chats, messages, friends, stories and polls in `team-project.html` |
-| **Bohara Vishal** - 202637594 | Authentication & Database | User accounts and storing information. | Sign up, login, password reset and the Firebase database, `database.rules.json` |
-| **Khadka Satkar** - 202637619 | HTML Structure & Layout | Building the basic structure of the website. | The page structure, views and modals in `team-project.html` |
-| **Rawat Iman Singh** - 202637455 | Video Calling & Integration | Video communication and connecting the different parts. | Voice and video calls (WebRTC, TURN), and integrating features |
+| **Neupane Sushant** - 202637472 | UI Design & Styling | CSS styling and user interface design, making the website visually attractive and user-friendly. | `style1.css`, `css/` (themes, welcome, components, profile & settings, stories & polls, calls) |
+| **Tamang Anish** - 202637595 | Real-time Chat & Social Features | The messaging system and social interactions. | `js/chat.js`, `js/chat-list.js`, `js/people.js`, `js/groups.js`, `js/stories.js`, `js/polls.js`, `js/notes.js` |
+| **Bohara Vishal** - 202637594 | Authentication & Database | User accounts and storing information. | `js/app.js` (sign up, login, password reset, session), `js/settings.js`, `js/profile.js`, `database.rules.json` |
+| **Khadka Satkar** - 202637619 | HTML Structure & Layout | Building the basic structure of the website. | `team-project.html` (views, modals and overlays), `js/helpers.js` |
+| **Rawat Iman Singh** - 202637455 | Video Calling & Integration | Video communication and connecting the different parts. | `js/calls.js`, `js/voice.js`, `js/notifications.js`, `js/config.js`, `js/main.js` |
 
 ---
 
@@ -171,31 +180,49 @@ Gaze was built by a 5-person team. Each member owned one part of the app:
 
 ## 📁 Project Architecture & Directory Tour
 
-Gaze is a single-page app. All views (login, chats, chat window, profile, calls) live in `team-project.html` and switch without reloading the page.
+Gaze is a single-page app: all views (login, chats, chat window, profile, calls) live in `team-project.html` and switch without reloading. The styles and the JavaScript are split into small files by feature.
 
 ```
 web-programming/
 └── team-project/
-    ├── team-project.html     # The whole Gaze app: HTML views, theme styles and JavaScript
-    ├── style1.css            # Base styles for the app
-    ├── Gaze_ logo.webp       # Logo
-    ├── database.rules.json   # Firebase Realtime Database security rules
-    ├── project-details.html  # Project details page
-    ├── style.css             # Styles for project-details.html
-    ├── README.md             # This file
-    └── screenshots/          # Images used in this README
+    ├── team-project.html        # Page structure: views, modals and overlays (no inline code)
+    ├── style1.css               # Base styles
+    ├── css/
+    │   ├── components.css       # Message extras, chat options, group admin, forgot password
+    │   ├── welcome.css          # Welcome screen for new users
+    │   ├── themes.css           # 5 themes, dark mode, theme picker
+    │   ├── profile-settings.css # Settings, profile page, edit profile, blocked chats
+    │   ├── stories-polls.css    # Stories bar and viewer, polls
+    │   └── calls.css            # Voice call screen
+    ├── js/
+    │   ├── config.js            # Firebase config, TURN link, reactions, themes  ← settings you may change
+    │   ├── helpers.js           # Shared helpers: avatars, dates, image resizing
+    │   ├── app.js               # Core: startup, login/sign-up, password reset, session, navigation, rendering
+    │   ├── chat-list.js         # Chat list, welcome screen, pin / mute / archive
+    │   ├── people.js            # Friend requests, people search, friends list
+    │   ├── groups.js            # Groups and admin tools
+    │   ├── notifications.js     # Unread counts, toasts, desktop notifications
+    │   ├── chat.js              # Chat window: messages, replies, reactions, receipts, forwarding, sending
+    │   ├── profile.js           # Profile pages and edit profile
+    │   ├── settings.js          # Privacy, sounds, text size, blocking, change password
+    │   ├── stories.js           # Stories
+    │   ├── polls.js             # Group polls
+    │   ├── notes.js             # Public notes
+    │   ├── voice.js             # Voice message recording
+    │   ├── calls.js             # Voice and video calls (WebRTC + TURN)
+    │   └── main.js              # Starts the app
+    ├── Gaze_ logo.webp          # Logo (also the favicon)
+    ├── database.rules.json      # Firebase Realtime Database security rules
+    ├── project-details.html     # Project details page
+    ├── style.css                # Styles for project-details.html
+    ├── README.md                # This file
+    └── screenshots/             # Images used in this README
 ```
 
-### Inside `team-project.html`
-| Section | What it does |
-|---|---|
-| **Views** (`auth-container`, `main-app-view`, `chat-window`, `profile-view`) | The screens of the app. One is shown at a time. |
-| **Modals and overlays** | Edit profile, groups, polls, stories, settings dialogs, incoming call and call screens |
-| **CONFIG** | Firebase config, STUN/TURN servers, themes and reactions |
-| **HELPERS** | Formatting dates, building avatars, resizing images |
-| **`app` object** | Login and session, chat list, people, groups, messages, profiles, settings, stories and polls |
-| **`voice` object** | Recording voice messages with MediaRecorder |
-| **`callManager` object** | Voice and video calls: media, WebRTC connection, ringing and hang-up |
+### How the JavaScript fits together
+- **One shared `app` object.** `js/app.js` creates it with the core features. Each feature file then adds its own functions with `Object.assign(app, { ... })`, so every part can use the others through `this`.
+- **Load order matters.** `team-project.html` loads the scripts in this order: `config.js` → `helpers.js` → `app.js` → the feature files → `voice.js` → `calls.js` → `main.js`. `main.js` calls `app.init()` last, once everything is loaded.
+- **No build step.** These are plain `<script>` files, so the site runs on GitHub Pages as-is.
 
 ---
 
@@ -232,7 +259,7 @@ To run Gaze on your own Firebase project:
 2. **Authentication → Sign-in method:** enable **Email/Password**.
 3. **Realtime Database:** create a database.
 4. **Realtime Database → Rules:** paste the contents of `database.rules.json` and click **Publish**.
-5. **Project settings → Your apps:** add a **Web app** and copy its config into `firebaseConfig` at the top of the script in `team-project.html`:
+5. **Project settings → Your apps:** add a **Web app** and copy its config into `firebaseConfig` in `js/config.js`:
    ```js
    const firebaseConfig = {
      apiKey: "YOUR_API_KEY",
@@ -249,7 +276,7 @@ To run Gaze on your own Firebase project:
 Direct WebRTC calls can fail on mobile data and some school or office Wi-Fi. A TURN server relays the call when a direct connection isn't possible.
 1. Create a free account at [Metered Open Relay](https://www.metered.ca/tools/openrelay/).
 2. Copy your app name and TURN API key from the dashboard.
-3. Set this line in `team-project.html`:
+3. Set this line in `js/config.js`:
    ```js
    const TURN_CREDENTIALS_URL = 'https://YOURAPP.metered.live/api/v1/turn/credentials?apiKey=YOUR_API_KEY';
    ```
@@ -277,7 +304,7 @@ If it's empty or the request fails, calls still try a direct connection.
 
 ## 🔐 Security & API Keys (Why Keys Are Not Hidden)
 
-You may notice that keys are written directly in `team-project.html` instead of a hidden `.env` file. This is intentional and standard for a front-end-only app:
+You may notice that keys are written directly in `js/config.js` instead of a hidden `.env` file. This is intentional and standard for a front-end-only app:
 
 ### 1. Firebase client configuration
 - **Browser-facing identifiers, not secrets.** The values in `firebaseConfig` (`apiKey`, `projectId`, `appId` and so on) identify the Firebase project. Without a server of our own, the browser has to receive them to connect, so anyone can see them in the page source.

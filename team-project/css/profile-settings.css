@@ -1,0 +1,58 @@
+/* =====================================================================
+   Gaze · profile-settings.css
+   Settings screen, profile page, edit profile and the blocked-chat bar
+   ===================================================================== */
+
+/* ===== Settings screen ===== */
+.settings-group { margin: 12px; border-radius: 16px; overflow: hidden; background: var(--surface, #fff); box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+.settings-title { padding: 12px 16px 4px; font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary, #888); }
+.settings-group .menu-row { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0; border-radius: 0; text-align: left; background: none; }
+.settings-group .menu-row > i { width: 22px; text-align: center; }
+.settings-group .menu-row .state, .settings-group .menu-row .switch { margin-left: auto; }
+.settings-group .menu-row + .menu-row { border-top: 1px solid var(--border-soft, #eee); }
+/* make sure long tabs (like Menu) can always scroll down to the bottom */
+#main-app-view > .panel { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+/* tabs are flex columns: stop the browser squashing cards to fit, so the tab scrolls instead */
+#main-app-view > .panel > *, .story-bar { flex-shrink: 0; }
+.settings-footer { text-align: center; font-size: .8rem; color: var(--text-secondary, #888); padding: 4px 0 24px; }
+.switch { position: relative; flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: #c7c9ce; transition: background .2s ease; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s ease; }
+.switch.on { background: var(--gaze-accent, #0084ff); }
+.switch.on::after { transform: translateX(18px); }
+.settings-form .form-control { margin-bottom: .6rem; }
+html[data-text="small"] .bubble { font-size: .88em; }
+html[data-text="large"] .bubble { font-size: 1.15em; }
+
+/* ===== Profile page ===== */
+.pv-scroll { flex: 1; overflow-y: auto; padding-bottom: 28px; }
+.pv-cover { height: 180px; margin: 12px; border-radius: 18px; background: var(--gaze-gradient); background-size: cover; background-position: center; }
+.pv-head { position: relative; margin-top: -66px; padding: 0 16px; text-align: center; }
+.pv-avatar { width: 124px; height: 124px; margin: 0 auto; font-size: 3rem; border: 4px solid var(--background-color, #fff); box-shadow: 0 6px 18px rgba(0,0,0,.18); background-size: cover; background-position: center; }
+.pv-head h2 { margin: 10px 0 4px; font-weight: 600; font-size: 1.6rem; }
+.pv-bio { max-width: 420px; margin: 0 auto 6px; white-space: pre-wrap; color: var(--text-secondary, #666); }
+.pv-status { margin-bottom: 14px; font-size: .85rem; color: var(--text-secondary, #888); }
+.pv-status.online { color: var(--online, #31a24c); }
+.pv-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+.pv-actions .btn { border-radius: 999px; padding: 8px 16px; }
+.pv-actions .btn i { margin-right: 6px; }
+.pv-card { margin: 0 12px 12px; padding: 14px 16px; border-radius: 16px; background: var(--surface, #fff); box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+.pv-card h4 { margin: 0 0 8px; font-size: 1rem; font-weight: 600; }
+.pv-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; }
+.pv-row i { width: 22px; text-align: center; color: var(--text-secondary, #888); }
+.pv-empty { font-size: .9rem; color: var(--text-secondary, #888); }
+#chat-avatar, #chat-window .title-text { cursor: pointer; }
+.person-row .avatar, .person-row .name { cursor: pointer; }
+
+/* ===== Edit profile ===== */
+.modal-body.edit-profile { max-height: 72vh; overflow-y: auto; }
+.ep-cover { position: relative; height: 120px; margin-bottom: -46px; border-radius: 14px; background: var(--gaze-gradient); background-size: cover; background-position: center; }
+.ep-cover-btn { position: absolute; right: 8px; bottom: 8px; margin: 0; padding: 4px 10px; border-radius: 999px; font-size: .8rem; color: #fff; background: rgba(0,0,0,.55); cursor: pointer; }
+.ep-avatar-wrap { position: relative; width: 96px; margin: 0 auto 10px; }
+.ep-avatar-wrap .avatar { width: 96px; height: 96px; margin: 0; font-size: 2.4rem; border: 4px solid var(--background-color, #fff); background-size: cover; background-position: center; }
+.ep-avatar-btn { position: absolute; right: -2px; bottom: 2px; width: 32px; height: 32px; margin: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--secondary-color, #eee); color: var(--text-primary); box-shadow: 0 1px 4px rgba(0,0,0,.2); cursor: pointer; }
+.ep-label { display: flex; justify-content: space-between; margin: 4px 0 2px; font-size: .8rem; font-weight: 600; color: var(--text-secondary, #888); }
+.edit-profile .form-control { margin-bottom: .55rem; }
+.ep-note { display: block; margin-top: 4px; color: var(--text-secondary, #888); }
+
+/* ===== Blocked chat bar ===== */
+.blocked-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: var(--secondary-color, #f0f2f5); color: var(--text-primary); }

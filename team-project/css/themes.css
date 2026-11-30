@@ -1,0 +1,72 @@
+/* =====================================================================
+   Gaze · themes.css
+   The 5 themes (Sunset, Ocean, Forest, Midnight, Classic), dark mode and the theme picker
+   ===================================================================== */
+
+/* ===== Background themes: Menu → Theme (Sunset, Ocean, Forest, Midnight, Classic) ===== */
+:root { --glass: rgba(255,255,255,.86); --gaze-accent: #7c3aed;
+  --gaze-gradient: linear-gradient(135deg, #6a5cff 0%, #8b5cf6 35%, #ec4899 70%, #f59e0b 100%);
+  --gaze-bubble: linear-gradient(135deg, #4f46e5, #7c3aed); }
+:root[data-theme="dark"] { --glass: rgba(36,37,38,.84);
+  --gaze-gradient: linear-gradient(135deg, #312e81 0%, #5b21b6 40%, #9d174d 75%, #92400e 100%); }
+html[data-bg="ocean"] { --gaze-accent: #2563eb;
+  --gaze-gradient: linear-gradient(135deg, #38bdf8 0%, #2563eb 40%, #06b6d4 75%, #14b8a6 100%);
+  --gaze-bubble: linear-gradient(135deg, #0284c7, #2563eb); }
+html[data-bg="ocean"][data-theme="dark"] {
+  --gaze-gradient: linear-gradient(135deg, #0c4a6e 0%, #1e3a8a 40%, #155e75 75%, #134e4a 100%); }
+html[data-bg="forest"] { --gaze-accent: #15803d;
+  --gaze-gradient: linear-gradient(135deg, #4ade80 0%, #16a34a 40%, #65a30d 75%, #0d9488 100%);
+  --gaze-bubble: linear-gradient(135deg, #15803d, #0d9488); }
+html[data-bg="forest"][data-theme="dark"] {
+  --gaze-gradient: linear-gradient(135deg, #14532d 0%, #166534 40%, #3f6212 75%, #115e59 100%); }
+html[data-bg="midnight"], html[data-bg="midnight"][data-theme="dark"] { --gaze-accent: #6d28d9;
+  --gaze-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #4c1d95 75%, #1e293b 100%);
+  --gaze-bubble: linear-gradient(135deg, #6366f1, #8b5cf6); }
+@keyframes gaze-gradient { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* everything below is skipped for the Classic (plain) theme */
+html:not([data-bg="classic"]) #main-app-view, html:not([data-bg="classic"]) #chat-window, html:not([data-bg="classic"]) #auth-container { background-image: var(--gaze-gradient); background-size: 220% 220%; animation: gaze-gradient 14s ease infinite; }
+html:not([data-bg="classic"]) #main-app-view .header, html:not([data-bg="classic"]) #chat-window .header { background: transparent; border-bottom-color: rgba(255,255,255,.25); }
+html:not([data-bg="classic"]) #main-app-view .header h3, html:not([data-bg="classic"]) #chat-window .header h3, html:not([data-bg="classic"]) #chat-window .back-btn { color: #fff; }
+html:not([data-bg="classic"]) #chat-window .subtitle { color: rgba(255,255,255,.85); }
+html:not([data-bg="classic"]) #chat-window .subtitle.online { color: #bbf7d0; }
+html:not([data-bg="classic"]) #main-app-view .header .icon-btn, html:not([data-bg="classic"]) #chat-window .header .icon-btn { background: rgba(255,255,255,.22); color: #fff; }
+html:not([data-bg="classic"]) #chat-list .list-item { background: var(--glass); margin: 8px 12px; border-radius: 16px; box-shadow: 0 4px 14px rgba(0,0,0,.08); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html:not([data-bg="classic"]) #chat-list .list-item:hover { background: var(--background-color); }
+html:not([data-bg="classic"]) #chat-list .list-item .chat-info { border-bottom: none; }
+html:not([data-bg="classic"]) #chat-list > .empty, html:not([data-bg="classic"]) #chat-list .archived-row { color: rgba(255,255,255,.92); }
+html:not([data-bg="classic"]) #panel-people .section, html:not([data-bg="classic"]) #panel-menu .profile-card { background: var(--glass); margin: 12px; padding: 12px 14px; border-radius: 16px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+html:not([data-bg="classic"]) #main-app-view .bottom-nav { background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top-color: transparent; }
+html:not([data-bg="classic"]) #chat-window .chat-messages { background: transparent; }
+html:not([data-bg="classic"]) #chat-window .bubble { box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+html:not([data-bg="classic"]) #chat-window .message.received .bubble { background: var(--glass); color: var(--text-primary); }
+html:not([data-bg="classic"]) #chat-window .message.sent .bubble { background: var(--gaze-bubble); color: #fff; }
+html:not([data-bg="classic"]) #chat-window .bubble.deleted { color: rgba(255,255,255,.85); box-shadow: none; }
+html:not([data-bg="classic"]) #chat-window .meta, html:not([data-bg="classic"]) #chat-window .meta .time, html:not([data-bg="classic"]) #chat-window .typing { color: rgba(255,255,255,.9); }
+html:not([data-bg="classic"]) #chat-window .day-sep, html:not([data-bg="classic"]) #chat-window .message.system .system-text { background: rgba(255,255,255,.25); color: #fff; }
+html:not([data-bg="classic"]) #chat-window .chat-input, html:not([data-bg="classic"]) #chat-window .edit-bar { background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+html:not([data-bg="classic"]) #profile-view { background-image: var(--gaze-gradient); background-size: 220% 220%; animation: gaze-gradient 14s ease infinite; }
+html:not([data-bg="classic"]) #profile-view .header { background: transparent; border-bottom-color: rgba(255,255,255,.25); }
+html:not([data-bg="classic"]) #profile-view .header h3, html:not([data-bg="classic"]) #profile-view .back-btn { color: #fff; }
+html:not([data-bg="classic"]) #profile-view .pv-head h2 { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.15); }
+html:not([data-bg="classic"]) #profile-view .pv-bio, html:not([data-bg="classic"]) #profile-view .pv-status { color: rgba(255,255,255,.92); }
+html:not([data-bg="classic"]) #profile-view .pv-status.online { color: #bbf7d0; }
+html:not([data-bg="classic"]) #profile-view .pv-cover:not(.has-photo) { background: rgba(255,255,255,.18); }
+html:not([data-bg="classic"]) #profile-view .pv-card, html:not([data-bg="classic"]) #panel-menu .settings-group { background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html:not([data-bg="classic"]) #panel-menu .settings-footer { color: rgba(255,255,255,.85); }
+html:not([data-bg="classic"]) #chat-window .blocked-bar { background: var(--glass); }
+html[data-bg="classic"] { --gaze-accent: #0084ff; }
+
+/* ===== Theme picker ===== */
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.theme-swatch { padding: 0; overflow: hidden; text-align: left; cursor: pointer; border-radius: 16px; border: 2px solid var(--border, #ddd); background: var(--surface, #fff); color: var(--text-primary); transition: transform .15s ease; }
+.theme-swatch:hover { transform: translateY(-2px); }
+.theme-swatch.selected { border-color: var(--gaze-accent); box-shadow: 0 0 0 3px rgba(124,58,237,.18); }
+.theme-swatch .preview { position: relative; height: 78px; }
+.theme-swatch .preview span { position: absolute; height: 12px; border-radius: 6px; background: rgba(255,255,255,.88); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.theme-swatch .preview span:nth-child(1) { top: 14px; left: 10px; width: 55%; }
+.theme-swatch .preview span:nth-child(2) { top: 34px; right: 10px; width: 45%; }
+.theme-swatch .preview span:nth-child(3) { top: 54px; left: 10px; width: 35%; }
+.theme-swatch .label { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; font-weight: 500; font-size: .92rem; }
+.theme-swatch .label i { color: var(--gaze-accent); }
+  
