@@ -1,0 +1,254 @@
+.react-lab {
+    --bg: #0f1115;
+    --line: #302b38;
+    --accent: #a78bfa;
+    --text: #f2eff5;
+    --muted: #aaa3b3;
+
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #121116;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+.react-lab *,
+.react-lab *::before,
+.react-lab *::after {
+    box-sizing: border-box;
+}
+
+.react-lab h3 { margin: 0 0 10px; font-size: 1.05rem; }
+.react-lab h4 { margin: 18px 0 8px; font-size: 1rem; }
+.react-lab p { margin: 6px 0; }
+
+.react-lab :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Buttons */
+.react-lab button {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #14101f;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.react-lab button:hover { opacity: 0.85; }
+.react-lab button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Tabs */
+.lab-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.react-lab .lab-tab {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-weight: normal;
+}
+
+.react-lab .lab-tab[aria-selected="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #14101f;
+    font-weight: bold;
+}
+
+/* Form layout */
+.react-lab .pe-form,
+.react-lab .fg-form {
+    display: grid;
+    gap: 14px;
+}
+
+.react-lab .pe-field,
+.react-lab .fg-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.react-lab .pe-field legend { margin-bottom: 6px; padding: 0; }
+
+/* Inputs (low specificity on purpose, so the invalid style below can win) */
+.react-lab :where(input:not([type="radio"]):not([type="checkbox"]), select, textarea) {
+    width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+.react-lab [aria-invalid="true"] { border-color: #ef4444; }
+
+.react-lab input[type="radio"],
+.react-lab input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+.react-lab .pe-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 16px;
+}
+
+.react-lab .fg-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+}
+
+.react-lab .fg-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Messages and counters */
+.react-lab .pe-error,
+.react-lab .fg-error {
+    min-height: 1.2em;
+    margin: 0;
+    color: #fca5a5;
+    font-size: 0.85rem;
+}
+
+.react-lab .pe-count,
+.react-lab .fg-count {
+    align-self: flex-end;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.react-lab .pe-over,
+.react-lab .fg-warn {
+    color: #fca5a5;
+    font-weight: bold;
+}
+
+.react-lab .pe-muted {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* Photo, tags and preview card */
+.react-lab .pe-photo {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.react-lab .pe-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.react-lab .pe-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.16);
+    color: #cdbfff;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.react-lab .pe-tag button {
+    padding: 0 4px;
+    background: transparent;
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.react-lab .pe-card {
+    margin: 12px 0 16px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg);
+    text-align: center;
+}
+
+.react-lab .pe-card img {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.react-lab .pe-card h4 { margin: 10px 0 4px; font-size: 1.2rem; }
+.react-lab .pe-card p { color: var(--muted); }
+.react-lab .pe-card .pe-tags { justify-content: center; margin-top: 10px; }
+
+/* Registration wizard */
+.react-lab .wiz-progress { display: grid; gap: 8px; }
+
+.react-lab .wiz-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.react-lab .wiz-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+}
+
+.react-lab .wiz-actions { display: flex; gap: 10px; margin-top: 6px; }
+
+.react-lab .wiz-secondary {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+}
+
+.react-lab .wiz-summary {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+}
+
+.react-lab .wiz-summary h4 { margin: 0 0 8px; }
+
+.react-lab .wiz-summary dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 14px;
+    margin: 0;
+}
+
+.react-lab .wiz-summary dt { color: var(--muted); }
+.react-lab .wiz-summary dd { margin: 0; }
