@@ -475,3 +475,84 @@
 @media (max-width: 800px) {
     .react-lab .shop { grid-template-columns: 1fr; }
 }
+
+/* Week 12 Friday */
+.react-lab .fri-block h4 { margin: 16px 0 8px; }
+
+.react-lab .fri-block input:not([type="radio"]):not([type="checkbox"]) {
+    max-width: 360px;
+}
+
+/* GitHub User Lookup */
+.react-lab .gh-status {
+    margin: 12px 0 0;
+    color: var(--muted);
+}
+
+.react-lab .gh-error {
+    margin: 12px 0 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(220, 38, 38, 0.15);
+    color: #fca5a5;
+}
+
+.react-lab .gh-card {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    text-align: center;
+}
+
+.react-lab .gh-card img {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+}
+
+.react-lab .gh-card h3 { margin: 10px 0 6px; }
+.react-lab .gh-card p { color: var(--muted); }
+
+/* Weather Dashboard */
+.react-lab .weather form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.react-lab .weather input {
+    flex: 1 1 140px;
+    width: auto;
+}
+
+.react-lab .weather-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 140px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.react-lab .weather-card {
+    margin-top: 14px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    text-align: center;
+}
+
+.react-lab .weather-card h3 { margin: 0; }
+.react-lab .weather-icon { margin: 6px 0 0; font-size: 3rem; }
+.react-lab .weather-desc { margin: 0 0 4px; color: var(--muted); }
+.react-lab .weather-temp { margin: 0 0 4px; font-size: 2rem; font-weight: bold; }
+.react-lab .weather-coords { margin-top: 8px; color: var(--muted); font-size: 0.85rem; }
+
+/* Stopwatch */
+.react-lab .stopwatch button { margin-right: 8px; }
+.react-lab .sw-time { margin: 0 0 10px; font-size: 2rem; font-weight: bold; }
