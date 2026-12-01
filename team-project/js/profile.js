@@ -58,9 +58,8 @@ Object.assign(app, {
     const acts = $id('pv-actions');
     acts.textContent = '';
     const btn = (icon, label, cls, fn) => {
-      const b = el('button', 'btn' + (cls ? ' ' + cls : ''));
-      b.innerHTML = `<i class="fas ${icon}"></i>`;
-      b.appendChild(document.createTextNode(label));
+      const b = el('button', 'btn' + (cls ? ' ' + cls : ''), label);
+      b.dataset.icon = icon; // text-only pill buttons, like the design
       b.onclick = fn;
       acts.appendChild(b);
     };
