@@ -6,6 +6,8 @@ All my work for the Web Programming course: weekly HTML, CSS and JavaScript exer
 
 **🌐 Portfolio site:** https://anish123619.github.io/web-programming/ (search and open every task in one place)
 
+**👤 Personal portfolio:** https://anish123619.github.io/portfolio/
+
 ---
 
 ## 🌟 Team Project: Gaze
