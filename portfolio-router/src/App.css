@@ -182,3 +182,8 @@
     border-right-color: var(--border);
   }
 }
+
+
+/* Week 13 Friday study guide exercises */
+.exercise-box { padding: 16px; border: 1px solid var(--accent-border, #ccc); border-radius: 8px; text-align: left; }
+.exercise-box pre { padding: 12px; overflow-x: auto; background: var(--accent-bg, #f4f4f4); border-radius: 6px; }
