@@ -1,5 +1,6 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { profile } from './data';
+import ErrorBoundary from './components/ErrorBoundary';
 
 const links = [
   { to: '/', label: 'Home', end: true },
@@ -11,6 +12,7 @@ const links = [
 ];
 
 function Layout() {
+  const location = useLocation();
   return (
     <div className="layout">
       <header className="navbar">
@@ -30,7 +32,9 @@ function Layout() {
       </header>
 
       <main className="content">
-        <Outlet />
+        <ErrorBoundary key={location.pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
 
       <footer className="footer">

@@ -72,15 +72,16 @@ function PostDetail() {
       } catch (e) {
         if (e.name !== 'AbortError') setError(e.message);
       } finally {
-        setLoading(false);
+        // Skip this when the request was cancelled (React Strict Mode runs effects twice)
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
     load();
     return () => controller.abort();
   }, []);
 
-  if (loading) return <Spinner label="Loading post #1…" />;
   if (error) return <ErrorMessage message={error} />;
+  if (loading || !post) return <Spinner label="Loading post #1…" />;
   return <h3>{post.title}</h3>;
 }
 
