@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 14-02 · Node.js Practice</title>
+<style>
+:root{--bg:#0b0a09;--panel:#14110f;--line:#2c2520;--text:#f1ece6;--muted:#a99d92;--amber:#ffc400;--orange:#ff7a00;--red:#ff4d4d;--green:#4ade80;--cyan:#00e5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.5}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+a{color:var(--amber)}h1{margin:.4em 0 .2em}h2{color:var(--amber);margin:0 0 8px}
+.lead{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--orange);padding:20px;margin:22px 0}
+.note{background:#0c2227;border-left:4px solid var(--cyan);padding:10px 14px;color:var(--muted);font-size:.9rem}
+label{display:block;margin:10px 0 4px;font-weight:700}
+input{width:100%;padding:10px;background:var(--bg);color:var(--text);border:1px solid var(--line);font:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;font-weight:700;padding:9px 16px;margin:12px 8px 0 0;background:none;color:var(--amber);border:1px solid var(--amber);cursor:pointer}
+button:hover{background:rgba(255,196,0,.12)}button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.g-A{color:var(--green)}.g-B{color:var(--cyan)}.g-C{color:var(--amber)}.g-D{color:var(--orange)}.g-F{color:var(--red)}
+pre{background:var(--bg);border:1px solid var(--line);padding:12px;overflow:auto;font-size:.85rem}
+.err{color:var(--red);margin:8px 0 0}.status-200{color:var(--green)}.status-404,.status-500{color:var(--red)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html#week-14-02">← Back to course portfolio</a></p>
+<h1>Week 14-02 · Node.js Practice</h1>
+<p class="lead">Tamang Anish · Web Programming K0126_002</p>
+<p class="note">GitHub Pages cannot run Node.js. These demos run the <strong>same logic as my Node files</strong> in your browser. The real Node source is linked under each demo: <a href="grades.js">grades.js</a>, <a href="server.js">server.js</a>, <a href="students.json">students.json</a>.</p>
+
+<section class="card" aria-labelledby="t1">
+<h2 id="t1">Practice Challenge: Student Grade Calculator</h2>
+<p class="lead">Same rules as <code>grades.js</code>: average of 3 scores, A 90+, B 80+, C 70+, D 60+, F below 60.</p>
+<form id="gform" novalidate>
+  <label for="nm">Student name</label><input id="nm" placeholder="e.g. Anish" autocomplete="off">
+  <div class="row">
+    <div><label for="s1">Score 1 (0–100)</label><input id="s1" type="number" min="0" max="100"></div>
+    <div><label for="s2">Score 2 (0–100)</label><input id="s2" type="number" min="0" max="100"></div>
+    <div><label for="s3">Score 3 (0–100)</label><input id="s3" type="number" min="0" max="100"></div>
+  </div>
+  <p class="err" id="gerr" role="alert"></p>
+  <button type="submit">Add student</button>
+  <button type="button" id="load">Load sample students.json</button>
+  <button type="button" id="clear">Clear</button>
+</form>
+<table id="gtable" hidden><thead><tr><th>Name</th><th>Scores</th><th>Average</th><th>Grade</th></tr></thead><tbody></tbody></table>
+<h3>grades.json output</h3>
+<pre id="gjson">[]</pre>
+<button type="button" id="dl">Download grades.json</button>
+</section>
+
+<section class="card" aria-labelledby="t2">
+<h2 id="t2">Lab: Simple HTTP Server (route tester)</h2>
+<p class="lead">Same routing as <code>server.js</code>. Send a request and see the status and body the Node server would return.</p>
+<div class="row">
+  <div><label for="route">Path</label><input id="route" value="/time" autocomplete="off"></div>
+</div>
+<button type="button" data-p="/">GET /</button>
+<button type="button" data-p="/time">GET /time</button>
+<button type="button" data-p="/data">GET /data (bonus)</button>
+<button type="button" data-p="/other">GET /other</button>
+<button type="button" id="send">Send request</button>
+<p>Status: <strong id="st">–</strong> · Content-Type: <span id="ct">–</span></p>
+<pre id="body">Choose a route.</pre>
+</section>
+</main>
+<script>
+const sample=[{name:"Anish",scores:[92,88,95]},{name:"Babu",scores:[78,85,80]},{name:"Sita",scores:[65,70,72]},{name:"Ram",scores:[55,62,58]},{name:"Maya",scores:[84,91,79]}];
+let results=[];
+const gradeFor=a=>a>=90?"A":a>=80?"B":a>=70?"C":a>=60?"D":"F";
+function calc(s){const avg=s.scores.reduce((x,y)=>x+y,0)/s.scores.length;return{name:s.name,scores:s.scores,average:Math.round(avg*100)/100,grade:gradeFor(avg)}}
+function render(){
+  const tb=document.querySelector("#gtable tbody");tb.innerHTML="";
+  results.forEach(r=>{const tr=document.createElement("tr");
+    [r.name,r.scores.join(", "),r.average.toFixed(2)].forEach(t=>{const td=document.createElement("td");td.textContent=t;tr.appendChild(td)});
+    const g=document.createElement("td");g.textContent=r.grade;g.className="g-"+r.grade;tr.appendChild(g);tb.appendChild(tr)});
+  document.getElementById("gtable").hidden=!results.length;
+  document.getElementById("gjson").textContent=JSON.stringify(results,null,2);
+}
+document.getElementById("gform").addEventListener("submit",e=>{
+  e.preventDefault();const err=document.getElementById("gerr");err.textContent="";
+  const name=nm.value.trim(),sc=[s1,s2,s3].map(i=>i.value===""?NaN:Number(i.value));
+  if(!name){err.textContent="Please enter a student name.";return}
+  if(sc.some(n=>isNaN(n)||n<0||n>100)){err.textContent="Each score must be a number from 0 to 100.";return}
+  results.push(calc({name,scores:sc}));render();e.target.reset();nm.focus();
+});
+load.onclick=()=>{results=sample.map(calc);render()};
+clear.onclick=()=>{results=[];render()};
+dl.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(results,null,2)],{type:"application/json"}));a.download="grades.json";a.click()};
+const dataJson={course:"Web Programming K0126_002",student:"Tamang Anish",week:14};
+function handle(url){ // same branches as server.js
+  if(url==="/") return[200,"text/plain","Welcome"];
+  if(url==="/time") return[200,"application/json",JSON.stringify({time:new Date().toISOString()},null,2)];
+  if(url==="/data") return[200,"application/json",JSON.stringify(dataJson,null,2)];
+  return[404,"text/plain","Not Found"];
+}
+function send(p){const[s,t,b]=handle(p);st.textContent=s+(s===200?" OK":" Not Found");st.className="status-"+s;ct.textContent=t;body.textContent=b}
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{route.value=b.dataset.p;send(b.dataset.p)});
+document.getElementById("send").onclick=()=>send(route.value.trim()||"/");
+render();
+</script>
+</body>
+</html>
