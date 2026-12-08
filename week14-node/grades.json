@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Anish",
+    "scores": [
+      92,
+      88,
+      95
+    ],
+    "average": 91.67,
+    "grade": "A"
+  },
+  {
+    "name": "Babu",
+    "scores": [
+      78,
+      85,
+      80
+    ],
+    "average": 81,
+    "grade": "B"
+  },
+  {
+    "name": "Sita",
+    "scores": [
+      65,
+      70,
+      72
+    ],
+    "average": 69,
+    "grade": "D"
+  },
+  {
+    "name": "Ram",
+    "scores": [
+      55,
+      62,
+      58
+    ],
+    "average": 58.33,
+    "grade": "F"
+  },
+  {
+    "name": "Maya",
+    "scores": [
+      84,
+      91,
+      79
+    ],
+    "average": 84.67,
+    "grade": "B"
+  }
+]
