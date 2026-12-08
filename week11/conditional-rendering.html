@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 11 Fri · Conditional Rendering</title><style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:24px 16px;background:#0b0a09;color:#f1ece6}a{color:#ffc400}button{font:inherit;font-weight:700;padding:8px 14px;margin:0 6px 6px 0;background:none;color:#ffc400;border:1px solid #ffc400;cursor:pointer}button:disabled{opacity:.4;cursor:default}.card{border:1px solid #2c2520;border-top:3px solid #ff7a00;background:#14110f;padding:16px;margin:12px 0}.big{font-size:2.4rem;font-family:monospace;margin:0 0 10px}.out{color:#ff2d2d}.in{color:#4ade80}.alert{padding:10px 14px;border-left:4px solid}.alert.error{border-color:#ff2d2d;background:#2a1111}.alert.success{border-color:#4ade80;background:#10261a}.alert.info{border-color:#00e5ff;background:#0c2227}</style></head><body><p><a href="../index.html">← Back to course portfolio</a></p><h1>Week 11 Fri · Conditional Rendering</h1><div id="root"></div><script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script><script>const h=React.createElement,useState=React.useState;
+function Alert({type,children}){
+  if(!type) return null;
+  return h("div",{className:"alert "+type},children);
+}
+function Dashboard({loggedIn,name}){
+  return loggedIn?h("p",null,"Welcome back, "+name+"!"):h("p",null,"Please log in to see your dashboard.");
+}
+function App(){
+  const [loggedIn,setLoggedIn]=useState(false);
+  const [type,setType]=useState("info");
+  return h("div",null,
+    h("div",{className:"card"},
+      h("h2",null,"Alert (type decides the style)"),
+      ["info","success","error"].map(t=>h("button",{key:t,onClick:()=>setType(t)},t)),
+      h("button",{onClick:()=>setType(null)},"hide"),
+      h(Alert,{type},"This is a "+type+" message.")),
+    h("div",{className:"card"},
+      h("h2",null,"Dashboard (ternary)"),
+      h(Dashboard,{loggedIn,name:"Anish"}),
+      h("button",{onClick:()=>setLoggedIn(v=>!v)},loggedIn?"Log out":"Log in"),
+      loggedIn&&h("p",null,"Logged-in only: 3 new notifications")));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));</script></body></html>
