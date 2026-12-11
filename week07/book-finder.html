@@ -269,6 +269,7 @@
                 gap: 12px;
             }
         }
+        .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     </style>
 </head>
 <body>
@@ -281,11 +282,12 @@
         </header>
 
         <div class="search-bar-wrapper">
+            <label for="search-input" class="sr-only">Search books</label>
             <input type="text" id="search-input" placeholder="Type a book title or author...">
             <button id="search-btn" onclick="executeSearch()">Explore</button>
         </div>
 
-        <div id="results-grid">
+        <div id="results-grid" role="status" aria-live="polite">
             <div class="state-message">Enter a search term above to begin exploring books.</div>
         </div>
     </div>
@@ -306,16 +308,24 @@
             if (e.key === "Enter") executeSearch();
         });
 
+        function esc(t) {
+            return String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+        }
+
         async function executeSearch() {
             const query = document.getElementById("search-input").value.trim();
             const grid = document.getElementById("results-grid");
 
             if (!query) return;
 
-            grid.innerHTML = '<div class="state-message">Searching database...</div>';
+            const btn = document.getElementById("search-btn");
+            btn.disabled = true;
+            grid.innerHTML = '<div class="state-message">Loading…</div>';
 
             try {
                 const res = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=12`);
+                // fetch() does not throw on 404/500, so check res.ok ourselves
+                if (!res.ok) throw new Error("HTTP " + res.status);
                 const data = await res.json();
 
                 grid.innerHTML = "";
@@ -341,19 +351,21 @@
 
                     card.innerHTML = `
                         <div class="cover-container">
-                            ${coverUrl ? `<img src="${coverUrl}" alt="${title}">` : '<div class="no-cover">📖</div>'}
+                            ${coverUrl ? `<img src="${coverUrl}" alt="Cover of ${esc(title)}">` : '<div class="no-cover">📖</div>'}
                         </div>
                         <div class="book-info">
-                            <div class="book-title">${title}</div>
-                            <div class="book-author">${author}</div>
+                            <div class="book-title">${esc(title)}</div>
+                            <div class="book-author">${esc(author)}</div>
                         </div>
                     `;
                     grid.appendChild(card);
                 });
 
             } catch (err) {
-                grid.innerHTML = '<div class="state-message">An error occurred while fetching books.</div>';
+                grid.innerHTML = '<div class="state-message">Sorry, we could not load books. Please check your connection and try again.</div>';
                 console.error(err);
+            } finally {
+                btn.disabled = false;   // always re-enable the button
             }
         }
 
